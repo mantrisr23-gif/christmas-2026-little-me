@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Letter by the Lantern</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Grenze+Gotisch:wght@500;600&family=UnifrakturMaguntia&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Grenze+Gotisch:wght@500;600&family=UnifrakturMaguntia&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0d1730;color:#fff5e1;font-family:"DM Sans",sans-serif}
 #track{height:1800vh}#stage,#c,#shade{position:fixed;inset:0;width:100%;height:100%}
@@ -24,9 +24,11 @@ padding:0 calc(var(--k)*30);filter:drop-shadow(-14px 22px 26px #000a)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 #stamp{display:none;width:58px;height:58px;border-radius:50%;background:#8C2323;border:4px double #D6AD65;color:#D6AD65;place-items:center;font-size:26px;margin:12px auto 6px;box-shadow:-3px 4px 10px #0006}
 #after{display:none;margin-bottom:6px}#end{margin:14px 0 6px}#end button,#after button{border-color:#2B211866;color:#2B2118}
+#pre{position:fixed;inset:0;z-index:30;background:#0d1730;display:grid;place-content:center;text-align:center;gap:10px;font:italic 500 1.5rem "Cormorant Garamond",serif;color:#fff5e1}#pre small{font:400 .85rem "DM Sans",sans-serif;opacity:.6;letter-spacing:.12em}
+@media (max-aspect-ratio:1/1){.line{font-size:clamp(1.35rem,6.3vw,2.2rem);left:7vw;right:7vw;top:8vh;max-width:none;text-align:center}.line.low{top:auto;bottom:9vh}#open{bottom:9vh}}
 #snow{position:fixed;inset:0;z-index:13;pointer-events:none;display:none}
 </style></head><body>
-<div id="track"></div>
+<div id="pre"><span>Gathering the memories…</span><small id="pct">0%</small></div><div id="track"></div>
 <div id="stage"><canvas id="c" aria-label="A boy leaves a letter by a lantern, grows up, lights a tree and wraps a gift"></canvas><div id="shade"></div>
 <h2 class="line" data-s="0.4" data-l="4.3" data-f="0">Do you remember writing letters to Santa?</h2>
 <h2 class="line" data-s="4.8" data-l="4.1" data-f="0">All those little wishes, and the excitement of believing he’d come that night.</h2>
@@ -64,16 +66,23 @@ padding:0 calc(var(--k)*30);filter:drop-shadow(-14px 22px 26px #000a)}
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S=[[0,9,108,.8],[9,4,48,.5],[13,4,48,.55],[17,4,48,.65],[21,8,96,.5]],T=.9,END=33;
+const S=[[0,9,108,.8],[9,4,48,.5],[13,4,48,.55],[17,4,48,.65],[21,8,96,.5]],T0=.9,END=33;
 const c=$('#c'),x=c.getContext('2d'),store=[],gift=new Image();
 let W,H,now=0,busy=0;const O={v:0};
-function load(i){if(!S[i]||store[i])return;store[i]=Array.from({length:S[i][2]},(_,f)=>{const m=new Image();m.onload=draw;m.src=`assets/${i+1}/${String(f+1).padStart(3,'0')}.webp`;return m})}
-function cover(m,fx,z=1,dy=0,fy=.5){const mw=m&&(m.naturalWidth||m.width),mh=m&&(m.naturalHeight||m.height);if(!mw)return;const k=Math.max(W/mw,H/mh)*z,w=mw*k,h=mh*k;x.drawImage(m,(W-w)*fx,(H-h)*fy+dy,w,h)}
+const T=innerWidth<800?'m':'d',Q=[];let act=0,gate=0;const GN=24;
+function pump(){while(act<6&&Q.length){const m=Q.shift();act++;m.onload=m.onerror=()=>{act--;rd();if(m.g&&++gate<=GN){$('#pct').textContent=Math.round(gate/GN*100)+'%';if(gate>=GN)ready()}pump()};m.src=m.u}}
+function enq(m,u,g){m.u=u;m.g=g;Q.push(m);pump()}
+let dq=0;function rd(){if(!dq){dq=1;requestAnimationFrame(()=>{dq=0;draw()})}}
+function load(i){if(!S[i]||store[i])return;store[i]=Array.from({length:S[i][2]},(_,f)=>{const m=new Image();enq(m,`assets/${T}/${i+1}/${String(f+1).padStart(3,'0')}.webp`,i==0&&f<GN);return m})}
+const sm=document.createElement('canvas'),smx=sm.getContext('2d');
+function bg(m){const mw=m&&(m.naturalWidth||m.width),mh=m&&(m.naturalHeight||m.height);if(!mw)return;const k=Math.max(sm.width/mw,sm.height/mh);smx.drawImage(m,(sm.width-mw*k)/2,(sm.height-mh*k)/2,mw*k,mh*k);x.imageSmoothingQuality='high';x.drawImage(sm,0,0,W,H);x.fillStyle='rgba(6,8,20,.38)';x.fillRect(0,0,W,H)}
+function ready(){gsap.to('#pre',{autoAlpha:0,duration:.8,delay:.2,onComplete(){lenis.start()}})}
+function cover(m,fx,z=1,dy=0,fy=.5){const mw=m&&(m.naturalWidth||m.width),mh=m&&(m.naturalHeight||m.height);if(!mw)return;const k=(W<H?W/mw:Math.max(W/mw,H/mh))*z,w=mw*k,h=mh*k;x.drawImage(m,(W-w)*fx,(H-h)*fy+dy,w,h)}
 const off=Object.assign(document.createElement('canvas'),{width:1280,height:720}),o=off.getContext('2d');
 function page(y,w,h){o.fillStyle='#F3EAD8';o.fillRect(-w/2,0,w,h);o.fillStyle='#8C2323';o.fillRect(-w/2,0,w,h*.24);o.textAlign='center';
  const t=(s,f,c,py)=>{o.font=f+' "Cormorant Garamond",serif';o.fillStyle=c;o.fillText(s,0,h*py)};
  t('December',`600 ${w*.15}px`,'#F3EAD8',.17);t('25',`600 ${w*.5}px`,'#8C2323',.7);t(y,`600 ${w*.19}px`,'#2B2118',.92)}
-function wall(m,p){const tall=W<H,w=tall?150:220,h=w*1.24,v=gsap.utils.clamp(0,22,(p-.12)/.73*22),n=Math.floor(v),q=v-n;
+function wall(m,p){const tall=0,w=220,h=w*1.24,v=gsap.utils.clamp(0,22,(p-.12)/.73*22),n=Math.floor(v),q=v-n;
  o.drawImage(m,0,0,1280,720);o.save();o.translate(tall?550:256,tall?40:130);
  o.strokeStyle='#4a2c17';o.lineWidth=3;o.beginPath();o.moveTo(-w*.3,0);o.lineTo(0,-24);o.lineTo(w*.3,0);o.stroke();
  o.shadowColor='#0007';o.shadowBlur=18;o.shadowOffsetX=-10;o.shadowOffsetY=12;o.fillStyle='#F3EAD8';o.fillRect(-w/2,0,w,h);o.shadowColor='transparent';
@@ -81,21 +90,23 @@ function wall(m,p){const tall=W<H,w=tall?150:220,h=w*1.24,v=gsap.utils.clamp(0,2
  if(q>0&&!calm){o.globalAlpha=1-q;o.translate(q*30,q*q*200);o.rotate(q*.5);page(2004+n,w,h)}  // old page tears off
  o.restore();return off}
 function frame(i,t){const[s,l,n]=S[i],p=gsap.utils.clamp(0,1,(t-s)/l),a=store[i];if(!a)return;let f=Math.round(p*(n-1));while(f&&!a[f].naturalWidth)f--;return i==2&&a[f].naturalWidth?wall(a[f],p):a[f]}
+const PZ=[[1.6,.9],[1.25,.5],[1.7,.22],[1.4,.75],[1.5,.55]],ez=gsap.parseEase('power2.inOut');
 function draw(){
- const t=now;let i=S.findLastIndex(s=>t>=s[0]);
+ const t=now,i=S.findLastIndex(s=>t>=s[0]),P=W<H;
  [i-1,i,i+1].forEach(load);x.clearRect(0,0,W,H);
- if(t>=29){const p=(t-29)/(END-29),e=gsap.parseEase('power2.inOut')(Math.min(1,p*1.25));
-  cover(frame(4,29),.5,1+e*.25);x.globalAlpha=Math.min(1,p*4);cover(gift,.5,(1+e*(W<H?.12:.38)),0,.55);x.globalAlpha=1;return}
- const p=calm?1:Math.min(1,(t-S[i][0])/T),m=frame(i,t),prev=i&&p<1?frame(i-1,S[i][0]):0;
- const at=k=>k==2&&W<H?.49:S[k][3];
- if(!prev)return cover(m,at(i));
- const fx=at(i-1),e=gsap.parseEase('power2.inOut')(p);
- if(i==1){cover(prev,fx,1,H*e);cover(m,.5,1,H*(e-1))}              // tilt up to the sky
- else if(i==2){cover(prev,fx,1+e*.3);x.globalAlpha=e;cover(m,at(i),1.2-e*.2);x.globalAlpha=1} // dive dissolve
- else if(i==3){cover(prev,fx);x.save();x.beginPath();x.arc(W*.75,H*.7,e*Math.hypot(W,H),0,7);x.clip();cover(m,at(i));x.restore()} // lantern iris
- else{cover(p<.5?prev:m,p<.5?fx:S[i][3]);x.fillStyle=`rgba(255,208,130,${Math.sin(p*Math.PI)})`;x.fillRect(0,0,W,H)} // warm flash
+ const fx=k=>P?PZ[k][1]:S[k][3],C=(m,k,zz=1,dy=0)=>cover(m,fx(k),zz*(P?PZ[k][0]:1),dy);
+ if(t>=29){const p=(t-29)/(END-29),e=ez(Math.min(1,p*1.25));if(P)bg(gift);
+  C(frame(4,29),4,1+e*.25);x.globalAlpha=Math.min(1,p*4);cover(gift,.5,1+e*(P?.9:.38),0,.55);x.globalAlpha=1;return}
+ const m=frame(i,t),p=calm?1:Math.min(1,(t-S[i][0])/T0),prev=i&&p<1?frame(i-1,S[i][0]):0;
+ if(P)bg(m);
+ if(!prev)return C(m,i);
+ const e=ez(p);
+ if(i==1){C(prev,0,1,H*e);C(m,1,1,H*(e-1))}
+ else if(i==2){C(prev,1,1+e*.3);x.globalAlpha=e;C(m,2,1.2-e*.2);x.globalAlpha=1}
+ else if(i==3){C(prev,2);x.save();x.beginPath();x.arc(W*.75,H*.7,e*Math.hypot(W,H),0,7);x.clip();C(m,3);x.restore()}
+ else{C(p<.5?prev:m,p<.5?3:4);x.fillStyle=`rgba(255,208,130,${Math.sin(p*Math.PI)})`;x.fillRect(0,0,W,H)}
 }
-function size(){const d=Math.min(devicePixelRatio,1.5);W=c.width=innerWidth*d;H=c.height=innerHeight*d;draw()}
+function size(){const d=Math.min(devicePixelRatio,1.5);W=c.width=innerWidth*d;H=c.height=innerHeight*d;sm.width=48;sm.height=Math.round(48*H/W);draw()}
 const tl=gsap.timeline({paused:true});
 const FX=[
  [{opacity:0},.035],                                   // typed
@@ -114,10 +125,10 @@ tl.to('#hint',{autoAlpha:0,duration:.5},.3).to({}, {duration:.1},END-.1);
 const lenis=new Lenis({lerp:calm?1:.09});
 lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 ScrollTrigger.create({trigger:'#track',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{now=s.progress*END;tl.time(now);if(!busy){const a=gsap.utils.clamp(0,1,(now-31.6)/.8);gsap.set('#open',{autoAlpha:a,y:(1-a)*30})}draw()}});
-gift.onload=draw;gift.src='assets/gift.webp';addEventListener('resize',size);size();
+lenis.stop();addEventListener('resize',size);size();gift.onload=rd;setTimeout(ready,9000);
 
-const sf=Array.from({length:122},(_,i)=>{const m=new Image();m.src=`assets/santa/${String(i+1).padStart(3,'0')}.webp`;return m}),sc=$('#santa'),sg=sc.getContext('2d');let santaT=0,santaOn=0;
-gsap.ticker.add((t,d)=>{if(!santaOn)return;santaT+=d/1000;const m=sf[Math.floor(santaT*24)%122];if(m.naturalWidth){sg.clearRect(0,0,399,160);sg.drawImage(m,0,0)}});
+const sf=Array.from({length:82},(_,i)=>new Image()),sc=$('#santa'),sg=sc.getContext('2d');[0,1,2,3,4].forEach(load);enq(gift,'assets/gift.webp');enq(new Image(),'assets/paper.webp');sf.forEach((m,i)=>enq(m,`assets/santa/${String(i+1).padStart(3,'0')}.webp`));let santaT=0,santaOn=0;
+gsap.ticker.add((t,d)=>{if(!santaOn)return;santaT+=d/1000;const m=sf[Math.floor(santaT*16)%82];if(m.naturalWidth){sg.clearRect(0,0,399,160);sg.drawImage(m,0,0)}});
 function openLetter(){lenis.stop();busy=1;document.body.style.overflow='hidden';
  const V=$('#veil'),Sh=$('#sheet');V.style.display=Sh.style.display='block';Sh.scrollTop=0;gsap.set([V,Sh],{opacity:1});
  const hd=$('.hd'),sw=sc.offsetWidth,to=hd.offsetWidth-sw-4;
