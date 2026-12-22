@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Letter by the Lantern</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Grenze+Gotisch:wght@500;600&family=UnifrakturMaguntia&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0d1730;color:#fff5e1;font-family:"DM Sans",sans-serif}
+#track{height:1800vh}#stage,#c,#shade{position:fixed;inset:0;width:100%;height:100%}
+#shade{background:linear-gradient(#060a1899,transparent 38%,transparent 70%,#060a1877)}
+.line{position:absolute;left:6vw;top:11vh;max-width:min(560px,88vw);font:500 clamp(2rem,4.6vw,4rem)/1.08 "Cormorant Garamond",serif;text-shadow:0 2px 24px #000a;visibility:hidden}
+.line.low{top:auto;bottom:12vh}.w{display:inline-block;white-space:nowrap}.ch{display:inline-block}
+#hint{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));width:100%;text-align:center}
+button{font:500 1rem "DM Sans",sans-serif;cursor:pointer;border-radius:40px;padding:13px 26px;border:1px solid #D6AD65;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #D6AD65;outline-offset:3px}
+.solid{background:#8C2323;color:#fff5e1;box-shadow:0 8px 30px #0008}
+#open{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);white-space:nowrap;visibility:hidden}
+#veil{position:fixed;inset:0;z-index:10;display:none;background:radial-gradient(circle at 50% 46%,#8a521f99,#120a06ee 72%);backdrop-filter:blur(8px)}
+#sheet{position:fixed;inset:0;z-index:12;display:none;overflow:auto;padding:40px 0;perspective:1400px}
+#paper{--k:calc(min(94vw,680px)/1113);position:relative;width:min(94vw,680px);margin:auto;transform-origin:50% 100%;color:#2B2118;
+border-style:solid;border-width:calc(var(--k)*212) calc(var(--k)*100) calc(var(--k)*236);border-image:url(assets/paper.webp) 212 100 236 fill/calc(var(--k)*212) calc(var(--k)*100) calc(var(--k)*236) stretch;
+padding:0 calc(var(--k)*30);filter:drop-shadow(-14px 22px 26px #000a)}
+.hd{position:relative;clip-path:inset(-30px calc(var(--k)*-30) -30px calc(var(--k)*-30))}
+#santa{position:absolute;left:0;top:0;width:calc(var(--k)*340);pointer-events:none}
+.p{font:500 clamp(15px,calc(var(--k)*33),21px)/1.5 "Grenze Gotisch",serif;margin-bottom:.65em}
+.h{font:400 clamp(24px,calc(var(--k)*52),36px)/1.15 "UnifrakturMaguntia",serif;color:#7a1414;margin:.2em 0 .35em}.h.s{font-size:clamp(18px,calc(var(--k)*36),25px)}
+#note{width:100%;padding:10px 2px;border:0;border-bottom:1px solid #8C2323;background:none;color:#2B2118;font:500 clamp(15px,calc(var(--k)*31),20px) "Grenze Gotisch",serif;margin:8px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#stamp{display:none;width:58px;height:58px;border-radius:50%;background:#8C2323;border:4px double #D6AD65;color:#D6AD65;place-items:center;font-size:26px;margin:12px auto 6px;box-shadow:-3px 4px 10px #0006}
+#after{display:none;margin-bottom:6px}#end{margin:14px 0 6px}#end button,#after button{border-color:#2B211866;color:#2B2118}
+#snow{position:fixed;inset:0;z-index:13;pointer-events:none;display:none}
+</style></head><body>
+<div id="track"></div>
+<div id="stage"><canvas id="c" aria-label="A boy leaves a letter by a lantern, grows up, lights a tree and wraps a gift"></canvas><div id="shade"></div>
+<h2 class="line" data-s="0.4" data-l="4.3" data-f="0">Do you remember writing letters to Santa?</h2>
+<h2 class="line" data-s="4.8" data-l="4.1" data-f="0">All those little wishes, and the excitement of believing he’d come that night.</h2>
+<h2 class="line" data-s="9.5" data-l="3.6" data-f="1">We’d look up at the sky, hoping to catch a glimpse of his sleigh. Never doubting, just waiting.</h2>
+<h2 class="line low" data-s="13.6" data-l="3.5" data-f="2">Somewhere between those Christmases, we stopped waiting.</h2>
+<h2 class="line" data-s="17.2" data-l="2" data-f="3">We learned Santa wasn’t real.</h2>
+<h2 class="line" data-s="19.2" data-l="2.2" data-f="3">The gifts came from people who loved us.</h2>
+<h2 class="line low" data-s="21.5" data-l="2.7" data-f="4">But the magic we felt back then… we never really found again.</h2>
+<h2 class="line low" data-s="24.3" data-l="2" data-f="4">Tonight, we’re all a little older.</h2>
+<h2 class="line low" data-s="26.4" data-l="2.7" data-f="4">And somewhere inside, there’s still a child who remembers looking at the sky on Christmas Eve.</h2>
+<h2 class="line" data-s="29.2" data-l="2.4" data-f="0">Maybe we can’t bring those days back. But for one Christmas, we can remember them.</h2>
+<h2 class="line" data-s="31.6" data-l="0" data-f="1">Merry Christmas to the little dreamers we used to be.</h2>
+<p id="hint">Scroll to begin</p><button id="open" class="solid">Untie the Ribbon</button></div>
+<canvas id="snow"></canvas><div id="veil"></div><div id="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Christmas letter"><article id="paper" data-lenis-prevent><div class="hd"><canvas id="santa" width="399" height="160" aria-hidden="true"></canvas><p class="p h s">December 25, 2026</p>
+<p class="p h">Dear Little Me,</p></div>
+<p class="p">Do you remember those Christmas nights?</p>
+<p class="p">The little letters you wrote to Santa. The wishes you made. The way you looked at the sky, hoping to catch a glimpse of his sleigh.</p>
+<p class="p">I wish I could tell you that he was real.</p>
+<p class="p">But somewhere along the way, we grew up and learned that he wasn’t.</p>
+<p class="p">And yet, I still miss those nights.</p>
+<p class="p">I miss believing that something magical could happen while the whole world slept.</p>
+<p class="p">Maybe growing up means losing the things we once believed in.</p>
+<p class="p">But it doesn’t have to mean losing the feeling they gave us.</p>
+<p class="p">So this Christmas, I just wanted to remember you.</p>
+<p class="p">The little child who believed.</p>
+<p class="p h">Merry Christmas.</p>
+<p class="p h s">From the person you grew up to be.</p>
+<input id="note" maxlength="120" placeholder="Write a short note for next December..." aria-label="Note for next December">
+<div class="row"><button id="seal" class="solid">Seal with Gold</button></div>
+<div id="stamp">❄</div><div id="after" class="row"><button id="save">Download card</button><button id="copy">Copy link</button></div>
+<div id="end" class="row"><button id="close">Keep Reading / Close</button><button id="replay">↺ Replay Story</button></div></article></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=[[0,9,108,.8],[9,4,48,.5],[13,4,48,.55],[17,4,48,.65],[21,8,96,.5]],T=.9,END=33;
+const c=$('#c'),x=c.getContext('2d'),store=[],gift=new Image();
+let W,H,now=0,busy=0;const O={v:0};
+function load(i){if(!S[i]||store[i])return;store[i]=Array.from({length:S[i][2]},(_,f)=>{const m=new Image();m.onload=draw;m.src=`assets/${i+1}/${String(f+1).padStart(3,'0')}.webp`;return m})}
+function cover(m,fx,z=1,dy=0,fy=.5){const mw=m&&(m.naturalWidth||m.width),mh=m&&(m.naturalHeight||m.height);if(!mw)return;const k=Math.max(W/mw,H/mh)*z,w=mw*k,h=mh*k;x.drawImage(m,(W-w)*fx,(H-h)*fy+dy,w,h)}
+const off=Object.assign(document.createElement('canvas'),{width:1280,height:720}),o=off.getContext('2d');
+function page(y,w,h){o.fillStyle='#F3EAD8';o.fillRect(-w/2,0,w,h);o.fillStyle='#8C2323';o.fillRect(-w/2,0,w,h*.24);o.textAlign='center';
+ const t=(s,f,c,py)=>{o.font=f+' "Cormorant Garamond",serif';o.fillStyle=c;o.fillText(s,0,h*py)};
+ t('December',`600 ${w*.15}px`,'#F3EAD8',.17);t('25',`600 ${w*.5}px`,'#8C2323',.7);t(y,`600 ${w*.19}px`,'#2B2118',.92)}
+function wall(m,p){const tall=W<H,w=tall?150:220,h=w*1.24,v=gsap.utils.clamp(0,22,(p-.12)/.73*22),n=Math.floor(v),q=v-n;
+ o.drawImage(m,0,0,1280,720);o.save();o.translate(tall?550:256,tall?40:130);
+ o.strokeStyle='#4a2c17';o.lineWidth=3;o.beginPath();o.moveTo(-w*.3,0);o.lineTo(0,-24);o.lineTo(w*.3,0);o.stroke();
+ o.shadowColor='#0007';o.shadowBlur=18;o.shadowOffsetX=-10;o.shadowOffsetY=12;o.fillStyle='#F3EAD8';o.fillRect(-w/2,0,w,h);o.shadowColor='transparent';
+ page(2004+Math.min(22,n+(q>0?1:0)),w,h);
+ if(q>0&&!calm){o.globalAlpha=1-q;o.translate(q*30,q*q*200);o.rotate(q*.5);page(2004+n,w,h)}  // old page tears off
+ o.restore();return off}
+function frame(i,t){const[s,l,n]=S[i],p=gsap.utils.clamp(0,1,(t-s)/l),a=store[i];if(!a)return;let f=Math.round(p*(n-1));while(f&&!a[f].naturalWidth)f--;return i==2&&a[f].naturalWidth?wall(a[f],p):a[f]}
+function draw(){
+ const t=now;let i=S.findLastIndex(s=>t>=s[0]);
+ [i-1,i,i+1].forEach(load);x.clearRect(0,0,W,H);
+ if(t>=29){const p=(t-29)/(END-29),e=gsap.parseEase('power2.inOut')(Math.min(1,p*1.25));
+  cover(frame(4,29),.5,1+e*.25);x.globalAlpha=Math.min(1,p*4);cover(gift,.5,(1+e*(W<H?.12:.38)),0,.55);x.globalAlpha=1;return}
+ const p=calm?1:Math.min(1,(t-S[i][0])/T),m=frame(i,t),prev=i&&p<1?frame(i-1,S[i][0]):0;
+ const at=k=>k==2&&W<H?.49:S[k][3];
+ if(!prev)return cover(m,at(i));
+ const fx=at(i-1),e=gsap.parseEase('power2.inOut')(p);
+ if(i==1){cover(prev,fx,1,H*e);cover(m,.5,1,H*(e-1))}              // tilt up to the sky
+ else if(i==2){cover(prev,fx,1+e*.3);x.globalAlpha=e;cover(m,at(i),1.2-e*.2);x.globalAlpha=1} // dive dissolve
+ else if(i==3){cover(prev,fx);x.save();x.beginPath();x.arc(W*.75,H*.7,e*Math.hypot(W,H),0,7);x.clip();cover(m,at(i));x.restore()} // lantern iris
+ else{cover(p<.5?prev:m,p<.5?fx:S[i][3]);x.fillStyle=`rgba(255,208,130,${Math.sin(p*Math.PI)})`;x.fillRect(0,0,W,H)} // warm flash
+}
+function size(){const d=Math.min(devicePixelRatio,1.5);W=c.width=innerWidth*d;H=c.height=innerHeight*d;draw()}
+const tl=gsap.timeline({paused:true});
+const FX=[
+ [{opacity:0},.035],                                   // typed
+ [{opacity:0,y:-30,filter:'blur(10px)'},.025],         // snowfall
+ [{opacity:0,scaleY:.1,transformOrigin:'50% 100%'},.03], // growing
+ [{opacity:0,color:'#D6AD65',textShadow:'0 0 40px #ffd27a',scale:1.5},{each:.04,from:'random'}], // lights
+ [{opacity:0,rotateY:90,x:20},{each:.03,from:'center'}],
+ [{opacity:0,scale:2,color:'#ff5a4d'},.05]];   // wrapping
+document.querySelectorAll('.line').forEach(el=>{
+ el.setAttribute('aria-label',el.textContent);
+ el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(ch=>`<span class="ch">${ch}</span>`).join('')}</span>`).join(' ');
+ const s=+el.dataset.s,l=+el.dataset.l,[from,st]=FX[el.dataset.f],ch=el.querySelectorAll('.ch');
+ tl.set(el,{visibility:'visible'},s).from(ch,calm?{opacity:0,duration:.4}:{...from,stagger:{amount:.6,from:st.from||'start'},duration:.5},s);
+ if(l)tl.to(el,{autoAlpha:0,y:-20,duration:.35},s+l-.35)});
+tl.to('#hint',{autoAlpha:0,duration:.5},.3).to({}, {duration:.1},END-.1);
+const lenis=new Lenis({lerp:calm?1:.09});
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ScrollTrigger.create({trigger:'#track',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{now=s.progress*END;tl.time(now);if(!busy){const a=gsap.utils.clamp(0,1,(now-31.6)/.8);gsap.set('#open',{autoAlpha:a,y:(1-a)*30})}draw()}});
+gift.onload=draw;gift.src='assets/gift.webp';addEventListener('resize',size);size();
+
+const sf=Array.from({length:122},(_,i)=>{const m=new Image();m.src=`assets/santa/${String(i+1).padStart(3,'0')}.webp`;return m}),sc=$('#santa'),sg=sc.getContext('2d');let santaT=0,santaOn=0;
+gsap.ticker.add((t,d)=>{if(!santaOn)return;santaT+=d/1000;const m=sf[Math.floor(santaT*24)%122];if(m.naturalWidth){sg.clearRect(0,0,399,160);sg.drawImage(m,0,0)}});
+function openLetter(){lenis.stop();busy=1;document.body.style.overflow='hidden';
+ const V=$('#veil'),Sh=$('#sheet');V.style.display=Sh.style.display='block';Sh.scrollTop=0;gsap.set([V,Sh],{opacity:1});
+ const hd=$('.hd'),sw=sc.offsetWidth,to=hd.offsetWidth-sw-4;
+ gsap.timeline().fromTo(V,{clipPath:'circle(0% at 50% 46%)'},{clipPath:'circle(150% at 50% 46%)',duration:calm?.01:1.05,ease:'power2.inOut',clearProps:'clipPath'})
+ .fromTo('#paper',{y:calm?0:60,scale:calm?1:.86,rotateX:calm?0:-70,opacity:0},{y:0,scale:1,rotateX:0,opacity:1,duration:.85,ease:'expo.out'},calm?0:.45)
+ .fromTo('.p',{opacity:0,y:10,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.6,stagger:.09},calm?0:.8);
+ santaOn=1;santaT=0;gsap.killTweensOf(sc);
+ if(calm)gsap.set(sc,{x:to});else{gsap.fromTo(sc,{x:-sw*1.1},{x:to,duration:3.2,ease:'power2.out',delay:1.1});gsap.to(sc,{y:5,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(!calm){snowOn=1;sn.style.display='block';gsap.fromTo(sn,{opacity:0},{opacity:1,duration:1.2,delay:.6})}
+ $('#close').focus({preventScroll:true})}
+function untie(){if(busy)return;busy=1;gsap.to('#open',{autoAlpha:0,scale:.9,duration:.3,onComplete:openLetter})}
+function closeLetter(then){gsap.to(['#veil','#sheet',sn],{opacity:0,duration:.5,onComplete(){snowOn=santaOn=0;sn.style.display='none';gsap.killTweensOf(sc);$('#veil').style.display=$('#sheet').style.display='none';document.body.style.overflow='';busy=0;gsap.set('#open',{scale:1});lenis.start();then?then():$('#open').focus({preventScroll:true})}})}
+function stamp(){if(!$('#note').value.trim())return $('#note').focus();$('#stamp').style.display='grid';$('#after').style.display='flex';
+ gsap.fromTo('#stamp',{scale:2.6,rotate:-25,opacity:0},{scale:1,rotate:0,opacity:1,duration:.45,ease:'back.out(2)'})}
+$('#open').onclick=untie;$('#close').onclick=()=>closeLetter();
+$('#replay').onclick=()=>closeLetter(()=>lenis.scrollTo(0,{duration:4}));
+addEventListener('keydown',e=>e.key=='Escape'&&$('#veil').style.display=='block'&&closeLetter());
+$('#seal').onclick=stamp;
+$('#copy').onclick=async e=>{const u=location.href.split('#')[0]+'#wish='+encodeURIComponent($('#note').value);try{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}catch{prompt('Copy this link',u)}};
+$('#save').onclick=async()=>{await document.fonts.load('italic 56px "Cormorant Garamond"');
+ const k=Object.assign(document.createElement('canvas'),{width:1080,height:1350}),g=k.getContext('2d');
+ g.fillStyle='#F3EAD8';g.fillRect(0,0,1080,1350);g.strokeStyle='#D6AD65';g.lineWidth=6;g.strokeRect(50,50,980,1250);
+ g.textAlign='center';g.fillStyle='#2B2118';g.font='italic 56px "Cormorant Garamond",serif';
+ let row='',y=480;for(const w of $('#note').value.split(' ')){if(row&&g.measureText(row+w).width>820){g.fillText(row,540,y);row='';y+=80}row+=w+' '}g.fillText(row,540,y,900);
+ g.fillText('For next December',540,240);g.fillStyle='#8C2323';g.beginPath();g.arc(540,1100,90,0,7);g.fill();g.fillStyle='#D6AD65';g.fillText('✦',540,1120);
+ Object.assign(document.createElement('a'),{href:k.toDataURL(),download:'christmas-wish.png'}).click()};
+const sn=$('#snow'),sx=sn.getContext('2d'),sp=Object.assign(document.createElement('canvas'),{width:32,height:32});let fl=[],sv=0,st=0;
+{const g=sp.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.35,'#fffc');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,32,32)}
+function snowSize(){sn.width=innerWidth;sn.height=innerHeight;fl=Array.from({length:innerWidth<700?70:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:Math.random(),p:Math.random()*6.28}))}
+sv=0;snowSize();addEventListener('resize',snowSize);
+let snowOn=0;
+if(!calm)gsap.ticker.add((t,d)=>{if(!snowOn)return;d=Math.min(d,50)/1000;st+=d;sv*=.96;const w=Math.sin(st*.2)*.4+gsap.utils.clamp(-3,3,sv*.04);sx.clearRect(0,0,sn.width,sn.height);
+ for(const f of fl){const s=3+f.z*f.z*14;f.y+=(18+f.z*55)*d;f.x+=(w*45*(.3+f.z)+Math.sin(st*.8+f.p)*14*(.4+f.z))*d;
+  if(f.y>sn.height+s)f.y=-s;if(f.x>sn.width+s)f.x=-s;if(f.x<-s)f.x=sn.width+s;sx.globalAlpha=.3+f.z*.6;sx.drawImage(sp,f.x-s,f.y-s,s*2,s*2)}});
+if(location.hash.startsWith('#wish=')){try{$('#note').value=decodeURIComponent(location.hash.slice(6))}catch{}openLetter();stamp()}
+</script></body></html>
